@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sujan K - 3D Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .navBar li {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 5px 10px;
+      margin: 3px;
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      justify-content: left;
+    }
+
+    .navBar li:hover {
+      transform: scale(1.05);
+      background: #3b82f6;
+      box-shadow: 0 5px 15px rgba(59, 130, 246, 0.5);
+      cursor: pointer;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    nav h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 20px;
+      border-radius: 20px;
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(to bottom right, #1e3a8a, #0f172a);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+      animation: fadeIn3D 1.2s ease-out forwards;
+    }
+
+    .hero:hover {
+      transform: rotateX(6deg) rotateY(6deg);
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 5px, transparent 6px),
+        radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.1) 8px, transparent 9px),
+        radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05) 10px, transparent 11px);
+      background-size: 200% 200%;
+      animation: moveBubbles 10s linear infinite;
+      z-index: 0;
+    }
+
+    .hero .text {
+      position: relative;
+      z-index: 1;
+      transform: translateZ(60px);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 span {
+      color: #60a5fa;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btns a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .btns a:hover {
+      background: #2563eb;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skills span:hover {
+      transform: scale(1.1);
+      background: #3b82f6;
+      box-shadow: 0 5px 15px rgba(59, 130, 246, 0.5);
+    }
+
+    .projects .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      transform-style: preserve-3d;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .projects .card:hover {
+      transform: rotateY(10deg) scale(1.05);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #1e293b;
+      color: #94a3b8;
+    }
+
+    .image-preview {
+  max-width: 95%;
+  margin: 30px auto 0;
+  text-align: center;
+  display: none;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.image-preview img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.image-preview img:hover {
+  transform: scale(1.03);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+  </style>
+</head>
+
+<body>
+  <div id="particles-js"></div>
+
+  <nav data-aos="fade-down">
+    <h1>Sujan K</h1>
+    <ul class="navBar">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="text">
+      <h2>Hello, I'm <span>Sujan</span> 👋</h2>
+      <p>Full Stack Developer | MCA Student | Data Enthusiast</p>
+      <div class="btns">
+        <a href="mailto:sujan93600@gmail.com">📧 Email</a>
+        <a href="https://github.com/bdu1721mt2334">💻 GitHub</a>
+        <a href="https://www.linkedin.com/in/sujan-k-929b022a5">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" data-aos="fade-up">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills">
+      <span>Python</span><span>JavaScript</span><span>React</span>
+      <span>MongoDB</span><span>HTML</span><span>CSS</span>
+      <span>Tailwind</span><span>GitHub</span><span>Pandas</span>
+      <span>Blender</span><span>Excel</span><span>FireBase</span>
+    </div>
+  </section>
+
+  <section id="projects" data-aos="fade-up">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects">
+
+      <div class="card" onclick="showImages(['assets/mail.png', 'assets/mailhis.png'])">
+        <h3>📧 Bulk Mail Sender App</h3>
+        <p>Used JavaScript map() & Node.js to improve email delivery time by 40%. Real-time tracking and template
+          system.</p>
+      </div>
+
+      <div class="card" onclick="showImages(['assets/bookcart.png', 'assets/bookhome.png', 'assets/booksign.png'])">
+        <h3>📚 Book Shop E-Commerce</h3>
+        <p>Full-stack platform with MERN, Firebase Auth, cart and admin dashboard.</p>
+      </div>
+
+      <div class="card" onclick="showImages(['assets/weather.png'])">
+        <h3>🌦️ Weather Forecast App</h3>
+        <p>React-based weather UI with OpenWeatherMap API & responsive design.</p>
+      </div>
+
+    </div>
+
+    <!-- 🔽 Image preview area -->
+    <div class="image-preview" id="imagePreview" style="display: none;"></div>
+  </section>
+
+
+  <section class="section-title" id="education" data-aos="fade-up">
+    <h2>Education</h2>
+    <p>MCA – Sathyabama Institute of Science and Technology (2024–Present)</p>
+    <p>BSc Mathematics – HH The Raja’s College, Pudukkottai (2021–2024)</p>
+  </section>
+
+  <section class="section-title" id="contact" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p>Email: sujan93600@gmail.com</p>
+    <p>Phone: +91 9360096696</p>
+    <p>Location: Chennai, India</p>
+  </section>
+
+  <footer data-aos="zoom-in">
+    <p>© 2025 Sujan K. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 50 },
+        size: { value: 4 },
+        move: { speed: 1 },
+        line_linked: { enable: true },
+        color: { value: "#3b82f6" }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "repulse" }
+        }
+      }
+    });
+
+    function showImages(imagePaths) {
+  const previewContainer = document.getElementById("imagePreview");
+
+  // Clear previous images
+  previewContainer.innerHTML = "";
+
+  // Add new images
+  imagePaths.forEach(path => {
+    const img = document.createElement("img");
+    img.src = path;
+    img.alt = "Project Image";
+    previewContainer.appendChild(img);
+  });
+
+  // Show the container
+  previewContainer.style.display = "flex";
+}
+
+  </script>
+</body>
+
+</html>
